@@ -15,7 +15,19 @@ variable "location" {
 }
 
 variable "prefix" {
-  description = "Prefix for the new networking & private link resources"
+  description = "Prefix for newly deployed networking, Bastion, and Jumpbox resources"
   type        = string
   default     = "sql-private-demo"
+}
+
+variable "vm_admin_username" {
+  description = "Username for the Linux Jumpbox VM"
+  type        = string
+  default     = "azureuser"
+}
+
+variable "vm_admin_password" {
+  description = "Password for the Linux Jumpbox VM (min 12 chars, upper/lower/number/special)"
+  type        = string
+  sensitive   = true
 }
