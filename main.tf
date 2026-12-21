@@ -39,7 +39,7 @@ resource "azurerm_subnet" "pe_subnet" {
   virtual_network_name = azurerm_virtual_network.vnet.name
   address_prefixes     = ["10.10.3.0/24"]
 
-  private_endpoint_network_policies_enabled = false
+  private_endpoint_network_policies = "Disabled"
 }
 
 # Mandatory Subnet Name for Azure Bastion (minimum /26)
@@ -91,7 +91,7 @@ resource "azurerm_linux_virtual_machine" "jumpbox" {
   name                            = "vm-jumpbox-${var.prefix}"
   resource_group_name             = data.azurerm_resource_group.existing_rg.name
   location                        = data.azurerm_resource_group.existing_rg.location
-  size                            = "Standard_B1s"
+  size                            = "Standard_D2alds_v7"
   admin_username                  = var.vm_admin_username
   admin_password                  = var.vm_admin_password
   disable_password_authentication = false
@@ -139,7 +139,7 @@ resource "azurerm_private_dns_zone_virtual_network_link" "dns_link" {
   name                  = "dnslink-${var.prefix}"
   resource_group_name   = data.azurerm_resource_group.existing_rg.name
   private_dns_zone_name = azurerm_private_dns_zone.sql_dns.name
-  virtual_network_name  = azurerm_virtual_network.vnet.name
+  virtual_network_id= azurerm_virtual_network.vnet.id
   registration_enabled  = false
 }
 
@@ -179,19 +179,4 @@ resource "azapi_update_resource" "disable_public_access" {
   depends_on = [azurerm_private_endpoint.sql_pe]
 }
 
-# 8. OUTPUTS
-output "sql_fqdn" {
-  value = data.azurerm_mssql_server.existing_sql.fully_qualified_domain_name
-}
 
-output "private_endpoint_ip" {
-  value = azurerm_private_endpoint.sql_pe.private_service_connection[0].private_ip_address
-}
-
-output "jumpbox_vm_name" {
-  value = azurerm_linux_virtual_machine.jumpbox.name
-}
-
-output "jumpbox_private_ip" {
-  value = azurerm_network_interface.jumpbox_nic.private_ip_address
-}

@@ -1,0 +1,6 @@
+resource_group_name=             
+sql_server_name=
+location=
+prefix=
+vm_admin_username=
+vm_admin_password=
